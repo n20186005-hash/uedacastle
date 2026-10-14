@@ -22,7 +22,7 @@ export const site = {
   googlePlace: {
     name: "上田城",
     rating: 4.1,
-    reviewCount: 3135,
+    reviewCount: 3142,
     category: "史跡・名勝",
     address: "長野県上田市二の丸4-6",
     postalCode: "386-0026",
@@ -31,7 +31,7 @@ export const site = {
     mapsUrl: "https://maps.app.goo.gl/GxzWd61SivqqHt8k7",
     embedUrl: "https://www.google.com/maps?q=36.4035624,138.2459171&output=embed",
     officialUrl: "https://www.city.ueda.nagano.jp/site/uedajo/",
-    syncMonth: "2026年9月",
+    syncMonth: "2026年10月",
   },
 } as const;
 

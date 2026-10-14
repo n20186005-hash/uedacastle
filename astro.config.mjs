@@ -8,7 +8,7 @@ try {
   // .env is optional in CI; environment variables may be supplied directly.
 }
 
-const site = process.env.SITE_URL ?? "https://ueda-castle-walk.example";
+const site = process.env.SITE_URL ?? "https://uedacastle.com";
 
 export default defineConfig({
   site,

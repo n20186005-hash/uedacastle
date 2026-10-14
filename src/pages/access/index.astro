@@ -9,8 +9,8 @@ import { site } from "../../data/site";
 
 const place = site.googlePlace;
 ---
-<BaseLayout title="アクセス・駐車場" description="上田駅から上田城までの徒歩ルート、東京・軽井沢・長野からの鉄道、上田菅平IC、北側・南側駐車場、バリアフリー動線を解説。">
-  <PageHero eyebrow="Access" title="アクセス・駐車場" description="上田駅から徒歩約12分。車なら、駐車場の近さより『どこへ出るか』『高低差があるか』で選びます。" />
+<BaseLayout title="上田城へのアクセス・駐車場｜上田駅徒歩12分・料金・行き方" appendBrand={false} description="上田城跡公園へのアクセスを詳しく案内。上田駅お城口から徒歩約12分、北・南駐車場の料金と特徴、車での行き方、混雑時の注意点をまとめました。">
+  <PageHero eyebrow="Access" title="上田城へのアクセスと駐車場" description="上田駅から徒歩約12分。車なら、駐車場の近さより『どこへ出るか』『高低差があるか』で選びます。" />
 
   <section class="section section-paper">
     <div class="container">
@@ -26,17 +26,17 @@ const place = site.googlePlace;
       <Photo src="/images/station.webp" alt="JR・しなの鉄道・上田電鉄の上田駅お城口" creditId="station" credit="Mister0124 / CC BY-SA 4.0" />
       <div data-reveal>
         <span class="eyebrow">From Ueda Station</span>
-        <h2 class="section-title">「お城口」から、徒歩約12分。</h2>
+        <h2 class="section-title">「お城口」から、徒歩約12分（約900m）。</h2>
         <ol>
           <li>上田駅の<strong>お城口</strong>へ出る。</li>
           <li>松尾町・中央方面へ北上する。</li>
           <li>市役所・観光会館方面を目印に進む。</li>
           <li>二の丸橋から城跡公園へ入る。</li>
         </ol>
-        <p>大きな荷物は駅周辺のコインロッカー等へ預けると、尼ヶ淵の階段や城下町散歩が楽になります。最短路だけでなく、海野町商店街を通る道も選べます。</p>
+        <p>大きな荷物は駅周辺のコインロッカー等へ預けると、尼ヶ淵の階段や城下町散歩が楽になります。最短路だけでなく、海野町商店街を通る道も選べます。駅からは基本的に平坦で、道順に迷いにくいため、初めての方もスマホの地図を開きながら歩けます。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=36.4035624,138.2459171" target="_blank" rel="noreferrer">Google マップで開く</a>
-          <a class="btn btn-outline" href="https://maps.apple.com/?ll=36.4035624,138.2459171&q=%E4%B8%8A%E7%94%B0%E5%9F%8E" target="_blank" rel="noreferrer">Apple マップで開く</a>
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&origin=上田駅&destination=36.4035624,138.2459171&travelmode=walking" target="_blank" rel="noreferrer">Google マップで徒歩ルートを開く</a>
+          <a class="btn btn-outline" href="https://maps.apple.com/?daddr=36.4035624,138.2459171&q=%E4%B8%8A%E7%94%B0%E5%9F%8E&dirflg=w" target="_blank" rel="noreferrer">Apple マップで徒歩ルートを開く</a>
         </div>
       </div>
     </div>
@@ -68,7 +68,7 @@ const place = site.googlePlace;
     <div class="container">
       <span class="eyebrow">Parking</span><h2 class="section-title">北側と南側、駐車場は目的で選ぶ。</h2>
       <div class="grid-2">
-        <article class="card"><div class="card-body"><span class="tag tag-moss">本丸へ穏やか</span><h3>上田城跡北側駐車場</h3><p><strong>工事・催事などにより利用可能台数が変わる場合があります。</strong></p><p>二の丸・本丸へ高低差を抑えて入りやすく、車椅子用・優先区画があります。東虎口櫓門を最初に見る人向けです。</p></div></article>
+        <article class="card"><div class="card-body"><span class="tag tag-moss">本丸へ穏やか</span><h3>上田城跡北側駐車場</h3><p><strong>216台（工事・催事などにより利用可能台数が変わる場合があります）。</strong></p><p>二の丸・本丸へ高低差を抑えて入りやすく、車椅子用・優先区画があります。東虎口櫓門を最初に見る人向けです。</p></div></article>
         <article class="card"><div class="card-body"><span class="tag tag-red">尼ヶ淵へ近い</span><h3>上田城跡南側駐車場</h3><p><strong>83台。</strong></p><p>尼ヶ淵広場へ近く、西櫓を下から見たい人に便利。ただし城内へ上がるには階段・坂があります。</p></div></article>
       </div>
       <div class="notice" style="margin-top:1.4rem"><span class="notice-icon">料</span><p>通常期は入場後1時間無料、以降1時間ごと100円、当日上限500円。桜・大型連休・紅葉などの特別期間は3時間500円、当日上限1,000円となる案内があります。現地表示を優先してください。</p></div>
@@ -81,6 +81,18 @@ const place = site.googlePlace;
           </tbody>
         </table>
       </div>
+      <h3 class="section-title" style="margin-top:2rem;font-size:1.25rem">料金・台数の比較</h3>
+      <div class="table-wrap" style="margin-top:.8rem">
+        <table class="info-table">
+          <thead><tr><th>駐車場</th><th>台数</th><th>通常料金</th><th>特別期間の料金</th></tr></thead>
+          <tbody>
+            <tr><th>上田城跡 北側駐車場</th><td>216台</td><td rowspan="2">入場後1時間無料。以降1時間ごと100円、当日上限500円。</td><td rowspan="2">桜・大型連休・紅葉などの特別期間は3時間500円、当日上限1,000円。</td></tr>
+            <tr><th>上田城跡 南側駐車場</th><td>83台</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:1rem">台数と料金は上田市の発表（2026年10月）を参照。特別期間の対象日や満車状況は変わるため、現地の表示と公式発表を優先してください。</p>
+      <p class="small" style="margin-top:.5rem">公式の駐車場・交通情報は<a href={place.officialUrl} target="_blank" rel="noopener noreferrer">上田市 上田城公式ページ</a>でご確認ください。</p>
     </div>
   </section>
 

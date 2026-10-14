@@ -5,7 +5,7 @@ import Photo from "../../components/Photo.astro";
 import CTA from "../../components/CTA.astro";
 import { foodThemes, eatingExamples } from "../../data/food";
 ---
-<BaseLayout title="上田城周辺のグルメ" description="上田城周辺で食べたい美味だれ焼き鳥、上田あんかけ焼きそば、信州そば、みすゞ飴、柳町の発酵食品と店選びのヒント。">
+<BaseLayout title="上田城周辺の食べ歩き・ランチ｜柳町と城下町グルメガイド" appendBrand={false} description="上田城から歩ける城下町グルメを案内。柳町と海野町の美味だれ焼き鳥、上田あんかけ焼きそば、信州そば、みすゞ飴などの食べ歩きルートと店選びのヒント。">
   <PageHero eyebrow="Food & town" title="城下町グルメ" description="何を食べるかだけでなく、昼・夕方・持ち歩きの時間帯から選ぶ。上田城の前後に無理なく組み込める食のガイドです。" />
 
   <section class="section">
@@ -47,9 +47,18 @@ import { foodThemes, eatingExamples } from "../../data/food";
         <span class="eyebrow">Yanagimachi</span>
         <h2 class="section-title">上田城から徒歩約10分、発酵の町へ。</h2>
         <p>柳町は旧北国街道の面影を残す通り。酒、ワイン、味噌、パン、そば、甘味が町家の景観と一緒に楽しめます。</p>
-        <p><strong>おすすめの流れ：</strong>上田城 → 博物館 → 柳町で昼食 → 味噌・酒・パンなどを一品 → 海野町 → 上田駅。</p>
-        <p>通り自体は長くないため、店を詰め込みすぎず、町家の外観や水路も見る時間を残します。</p>
-        <a class="btn btn-ink" href="/routes/#half-day">半日ルートへ</a>
+        <p><strong>おすすめの食べ歩きルート（約1.2km・徒歩20–30分）：</strong></p>
+        <ol>
+          <li>上田城・博物館を見学（城内は無料・約60分）。</li>
+          <li>二の丸橋から海野町商店街へ抜け、信州そばやあんかけ焼きそばで昼食。</li>
+          <li>柳町へ。味噌・酒・パン・みすゞ飴などを一品ずつ。</li>
+          <li>海野町を経て上田駅へ戻る。駅前で美味だれ焼き鳥（夕方以降）も可。</li>
+        </ol>
+        <p>通り自体は長くないため、店を詰め込みすぎず、町家の外観や水路も見る時間を残します。各店の住所・営業時間・定休日は変わるため、出発当日に地図や店舗の発信で再確認してください。</p>
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="/routes/#half-day">半日ルートへ</a>
+          <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&origin=上田城&destination=柳町+上田市&travelmode=walking" target="_blank" rel="noreferrer">食べ歩きルートを地図で開く</a>
+        </div>
       </div>
     </div>
   </section>

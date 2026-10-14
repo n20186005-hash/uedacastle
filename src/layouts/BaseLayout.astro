@@ -10,6 +10,7 @@ interface Props {
   image?: string;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
   noindex?: boolean;
+  appendBrand?: boolean;
 }
 const {
   title,
@@ -17,8 +18,9 @@ const {
   image = "/images/hero-spring.webp",
   schema,
   noindex = false,
+  appendBrand = true,
 } = Astro.props;
-const fullTitle = title === site.name ? title : `${title}｜${site.name}`;
+const fullTitle = !appendBrand || title === site.name ? title : `${title}｜${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://ueda-castle-walk.example");
 const ogImage = new URL(image, Astro.site ?? canonical);
 const defaultSchema = {
@@ -33,7 +35,7 @@ const breadcrumbSchema = (() => {
     { name: site.name, url: new URL("/", Astro.site ?? canonical).toString() },
   ];
   if (Astro.url.pathname !== "/") {
-    const navMatch = site.nav.find((n) => n.href !== "/" && Astro.url.pathname.startsWith(n.href));
+    const navMatch = site.nav.find((n) => Astro.url.pathname.startsWith(n.href));
     crumbs.push({ name: navMatch ? navMatch.label : title, url: canonical.toString() });
   }
   return {
