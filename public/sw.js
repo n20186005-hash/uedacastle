@@ -1,4 +1,4 @@
-const CACHE_NAME = "ueda-castle-walk-v1";
+const CACHE_NAME = "ueda-castle-walk-v2";
 const CORE = [
   "/",
   "/history/",
@@ -27,6 +27,21 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (event.request.mode === "navigate") {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(event.request);
+        if (response.ok) {
+          await cache.put(event.request, response.clone()).catch(() => undefined);
+        }
+        return response;
+      } catch {
+        return (await cache.match(event.request)) ?? (await cache.match("/")) ?? Response.error();
+      }
+    })());
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {
       if (!response || response.status !== 200 || response.type === "opaque") return response;
