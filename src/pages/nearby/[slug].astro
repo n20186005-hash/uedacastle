@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import { chikumaVisitDetails } from "../../data/chikuma-visit-details";
+import { originalVisitDetails } from "../../data/original-visit-details";
 import { nearbyGoogleReviews } from "../../data/nearby-google-reviews";
 import { areas, nearbyPlaces, nearbyHref, nearbyMap, type NearbyPlace } from "../../data/nearby";
 
@@ -13,7 +14,8 @@ interface Props { place: NearbyPlace }
 const { place } = Astro.props;
 const area = areas[place.area];
 const review = nearbyGoogleReviews[place.slug];
-const detail = chikumaVisitDetails[place.slug];
+const originalDetail = originalVisitDetails[place.slug];
+const detail = originalDetail ?? chikumaVisitDetails[place.slug];
 const map = nearbyMap(place, detail?.mapName);
 const reviewCount = review?.count.toLocaleString("ja-JP");
 const related = nearbyPlaces.filter((item) => item.area === place.area && item.slug !== place.slug).slice(0, 4);
@@ -39,7 +41,7 @@ const schema = {
 <BaseLayout title={`${place.name}の見どころ・アクセス`} description={place.intro} image={place.image} schema={schema} breadcrumbLabel={place.name}>
   <PageHero eyebrow={area.name} title={place.name} description={place.intro} crumbs={[{ label: "周辺観光", href: "/nearby/" }, { label: place.name }]}>
     {review && <p class="small"><a href={review.url}>Google マップ {review.score.toFixed(1)}／5（{reviewCount}件） ↗</a></p>}
-    <p class="small">{place.hours} · <a href={map}>{detail ? `${detail.mapName}の場所を地図で見る ↗` : "場所と口コミを地図で見る ↗"}</a></p>
+    <p class="small">{place.hours} · <a href={map}>{detail ? `${detail.mapName ?? place.name}の場所を地図で見る ↗` : "場所と口コミを地図で見る ↗"}</a></p>
   </PageHero>
   <section class="section section-paper">
     <div class="container">
@@ -71,9 +73,11 @@ const schema = {
         <h3>歴史</h3><p>{detail.history}</p>
         <h3>建物・境内の特徴</h3><p>{detail.architecture}</p>
         <h3>現地で見るポイント</h3><p>{detail.observation}</p>
+        {originalDetail && <p>{place.feature}</p>}
       </>}
       <h3>現地での回り方</h3>
       <ol>
+        {originalDetail && <li><strong>入口・受付から始める</strong><p>{place.arrival}</p></li>}
         {detail ? detail.route.map((step) => <li><strong>{step.title}</strong><p>{step.text}</p></li>) : <>
           <li>{place.arrival}</li>
           <li>{place.feature}</li>
@@ -86,7 +90,7 @@ const schema = {
         <h3>現地の写真</h3>
         <figure>
           <img class="place-image" src={place.image} alt={place.alt} width={place.width} height={place.height} loading="lazy" />
-          <figcaption class="small muted">{place.alt} · <a href={place.imageSource}>写真の出典・{place.imageCredit ?? "信州上田観光協会"} ↗</a></figcaption>
+          <figcaption class="small muted">{place.alt} · <a href={place.imageSource}>写真の出典{place.imageSource !== "/credits/" && `・${place.imageCredit ?? "信州上田観光協会"}`} ↗</a></figcaption>
         </figure>
         {detail.gallery?.map((image) => <figure>
           <img class="place-image" src={image.file} alt={image.alt} loading="lazy" />

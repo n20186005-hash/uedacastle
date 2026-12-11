@@ -1,5 +1,5 @@
-interface VisitDetail {
-  mapName: string;
+export interface VisitDetail {
+  mapName?: string;
   stewardship: string;
   advice: string;
   history: string;

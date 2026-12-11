@@ -357,7 +357,8 @@
     "manager": "別所温泉観光協会",
     "managerSource": "https://www.city.ueda.nagano.jp/soshiki/gyokaku/136966.html",
     "width": 850,
-    "height": 566
+    "height": 566,
+    "managerLabel": "指定管理者"
   },
   {
     "slug": "bessho-oyu",
@@ -547,7 +548,7 @@
     "height": 638,
     "managerLabel": "文化財の所有",
     "manager": "複数の個人所有者（上田市文化財一覧）",
-    "managerSource": "https://www.city.ueda.nagano.jp/uploaded/attachment/73540.pdf"
+    "managerSource": "https://www.city.ueda.nagano.jp/uploaded/attachment/83335.pdf#page=2"
   },
   {
     "slug": "sanada-history-museum",
@@ -603,7 +604,7 @@
     "height": 638,
     "managerLabel": "文化財の所有",
     "manager": "十林寺自治会ほか（上田市文化財一覧）",
-    "managerSource": "https://www.city.ueda.nagano.jp/uploaded/attachment/73540.pdf"
+    "managerSource": "https://www.city.ueda.nagano.jp/uploaded/attachment/83335.pdf"
   },
   {
     "slug": "yamaga-shrine",
@@ -767,7 +768,9 @@
     "official": "http://www.ongakumura.or.jp/",
     "manager": "一般財団法人 信州国際音楽村",
     "width": 850,
-    "height": 566
+    "height": 566,
+    "managerLabel": "指定管理者",
+    "managerSource": "https://www.city.ueda.nagano.jp/site/park/5367.html"
   },
   {
     "slug": "maruko-folk-museum",
@@ -821,9 +824,9 @@
     "official": "https://museum.umic.jp/bunkazai/document/dot88.php",
     "width": 850,
     "height": 565,
-    "managerLabel": "文化財の案内",
-    "manager": "上田市の文化財（県宝・文殊堂）",
-    "managerSource": "https://museum.umic.jp/bunkazai/document/dot88.php"
+    "managerLabel": "文化財の所有",
+    "manager": "天竜寺",
+    "managerSource": "https://www.city.ueda.nagano.jp/uploaded/attachment/83335.pdf#page=2"
   },
   {
     "slug": "takeshi-lamp-museum",
@@ -877,6 +880,8 @@
     "official": "https://www.city.ueda.nagano.jp/soshiki/sinrin/115860.html",
     "manager": "信州上小森林組合",
     "width": 850,
-    "height": 638
+    "height": 638,
+    "managerLabel": "一部管理受託",
+    "managerSource": "https://jforest.jp/pages/63/"
   }
 ]
