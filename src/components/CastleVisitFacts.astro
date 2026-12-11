@@ -1,0 +1,31 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+  nearby?: Array<{ href: string; name: string }>;
+  summary: string;
+  showReview?: boolean;
+}
+const { nearby = [], summary, showReview = true } = Astro.props;
+const { googlePlace: place } = site;
+---
+<section class="section section-paper" aria-labelledby="castle-visit-facts">
+  <div class="container">
+    <h2 class="section-title" id="castle-visit-facts">上田城跡公園の基本情報</h2>
+    <p>{summary}</p>
+    <dl class="card-body">
+      <dt><strong>所在地・アクセス</strong></dt>
+      <dd>{site.address} · 上田駅お城口から徒歩約12分 · <a href="/access/">入口と駐車場</a></dd>
+      <dt><strong>開園・料金</strong></dt>
+      <dd>公園は開園時間の制限がなく、入園無料。櫓・博物館には個別の開館時間と観覧料があります。</dd>
+      <dt><strong>公園の管理窓口</strong></dt>
+      <dd><a href="https://www.city.ueda.nagano.jp/site/park/5552.html">上田市 都市計画課（公園緑化景観担当）</a> · 園内の通行規制も掲載</dd>
+      {showReview && <>
+        <dt><strong>上田城の評価・地図</strong></dt>
+        <dd><a href={place.mapsUrl}>Google マップ {place.rating.toFixed(1)}／5（{place.reviewCount.toLocaleString("en-US")}件、{place.syncMonth}）</a></dd>
+      </>}
+    </dl>
+    {nearby.length > 0 && <p>あわせて訪ねるなら {nearby.map((item, index) => <>{index > 0 && "、"}<a href={item.href}>{item.name}</a></>)}</p>}
+    <a href="/nearby/">上田城周辺の観光スポット一覧 →</a>
+  </div>
+</section>

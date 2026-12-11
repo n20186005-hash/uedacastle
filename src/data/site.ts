@@ -12,6 +12,7 @@ export const site = {
     { href: "/access/", label: "アクセス" },
     { href: "/food/", label: "城下町グルメ" },
     { href: "/seasons/", label: "四季" },
+    { href: "/nearby/", label: "周辺観光" },
   ],
   quickFacts: [
     { label: "上田駅から", value: "徒歩 約12分" },

@@ -1,4 +1,5 @@
 ---
+import CastleVisitFacts from "../../components/CastleVisitFacts.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import RoutePlanner from "../../components/RoutePlanner.astro";
@@ -52,4 +53,5 @@ import { routes } from "../../data/routes";
 
   <section class="section section-paper"><div class="container"><h2 class="section-title">自分の見どころリスト</h2><p class="section-lede">歩きたい場所を選び、現地用のURLとして保存できます。</p><div style="margin-top:2rem"><SpotChecklist /></div></div></section>
   <section class="section section-sm"><div class="container"><CTA title="ルートが決まったら、入口を決める。" text="上田駅からの徒歩、北・南駐車場の違い、催事期の注意を確認します。" href="/access/" label="アクセスを見る" /></div></section>
+  <CastleVisitFacts summary="城での散策時間を決めたら、そのあとに向かう場所の開館時間と移動時間を別に見込んでください。" nearby={[{"href": "/nearby/yanagimachi/", "name": "北国街道・柳町"}, {"href": "/nearby/ueda-city-museum/", "name": "上田市立博物館"}]} />
 </BaseLayout>

@@ -1,4 +1,5 @@
 ---
+import CastleVisitFacts from "../../components/CastleVisitFacts.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import SeasonSwitcher from "../../components/SeasonSwitcher.astro";
@@ -27,4 +28,5 @@ import CTA from "../../components/CTA.astro";
     </div>
   </section>
   <section class="section section-sm"><div class="container"><CTA title="季節に合わせて、ルートを調整。" text="見学時間と博物館の希望から、現地向けの歩き方を作ります。" href="/routes/#planner" label="ルートをつくる" /></div></section>
+  <CastleVisitFacts summary="桜・紅葉の催しや冬の施設休館を見て、城の屋外散策に組み合わせる場所を選びます。" nearby={[{"href": "/nearby/bessho-forest-park/", "name": "別所温泉森林公園"}, {"href": "/nearby/santomyuze/", "name": "上田市立美術館"}]} />
 </BaseLayout>

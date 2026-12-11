@@ -1,4 +1,5 @@
 ---
+import CastleVisitFacts from "../../components/CastleVisitFacts.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import CastleMap from "../../components/CastleMap.astro";
@@ -41,4 +42,5 @@ import { spots } from "../../data/spots";
   </section>
 
   <section class="section section-sm"><div class="container"><CTA title="全部を見る必要はありません。" text="使える時間と体力に合わせて、見どころをつなぐルートを選べます。" href="/routes/" label="散策ルートを選ぶ" /></div></section>
+  <CastleVisitFacts summary="櫓門や水堀を歩く区間と、屋内の博物館の入館は別に時間を取ると回りやすくなります。" nearby={[{"href": "/nearby/ueda-city-museum/", "name": "上田市立博物館"}]} />
 </BaseLayout>

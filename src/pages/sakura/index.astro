@@ -1,4 +1,5 @@
 ---
+import CastleVisitFacts from "../../components/CastleVisitFacts.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Photo from "../../components/Photo.astro";
@@ -11,4 +12,5 @@ import CTA from "../../components/CTA.astro";
   <section class="section section-dark"><div class="container grid-3"><article><span class="eyebrow">Morning</span><h2>朝</h2><p>門前の人が少なく、柔らかな光。建物を主役にするなら最優先。</p></article><article><span class="eyebrow">Daytime</span><h2>昼</h2><p>催事と城下町を楽しみやすい一方、門前は混雑。堀沿いへ分散します。</p></article><article><span class="eyebrow">Night</span><h2>夜</h2><p>ライトアップ時は足元と寒暖差に注意。三脚で通路を塞がない配慮を。</p></article></div></section>
   <section class="section"><div class="narrow prose"><h2>出発前の確認</h2><ul><li>開花状況と天気</li><li>桜まつり等の開催日・交通規制</li><li>特別期間の駐車料金</li><li>博物館・櫓の休館日と最終入館</li></ul><div class="notice"><span class="notice-icon">桜</span><p>例年の時期だけで予約を固定せず、変更可能な交通・宿泊と直前情報を組み合わせるのが安全です。</p></div></div></section>
   <section class="section section-sm"><div class="container"><CTA title="桜と歴史を、同じ一時間に。" text="博物館を入れるか、柳町へ進むかを選んでルートを調整できます。" href="/routes/#planner" label="春のルートをつくる" /></div></section>
+  <CastleVisitFacts summary="桜の時期は催事の臨時交通規制と園内の通行案内を確認してから、使う入口を決めてください。" nearby={[{"href": "/nearby/yanagimachi/", "name": "北国街道・柳町"}]} />
 </BaseLayout>

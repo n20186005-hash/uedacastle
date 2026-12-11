@@ -1,4 +1,5 @@
 ---
+import CastleVisitFacts from "../../components/CastleVisitFacts.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
@@ -74,4 +75,5 @@ import CTA from "../../components/CTA.astro";
   </section>
 
   <section class="section section-sm"><div class="container"><CTA title="歴史を、現地の順番で歩く。" text="合戦の話だけでなく、門・本丸・西櫓・尼ヶ淵をつなぐ60分ルートへ。" href="/routes/#standard" label="標準ルートを見る" /></div></section>
+  <CastleVisitFacts summary="城で見た地形と建物を、城以前の真田の史跡や武具・古文書の展示へつなげられます。" nearby={[{"href": "/nearby/sanada-honjo-ruins/", "name": "真田氏本城跡"}, {"href": "/nearby/sanada-history-museum/", "name": "真田氏歴史館"}, {"href": "/nearby/ueda-domain-residence/", "name": "上田藩主居館跡"}]} />
 </BaseLayout>

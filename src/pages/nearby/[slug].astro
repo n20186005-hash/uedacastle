@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { areas, nearbyPlaces, nearbyHref, nearbyMap, type NearbyPlace } from "../../data/nearby";
+
+export function getStaticPaths() {
+  return nearbyPlaces.map((place) => ({ params: { slug: place.slug }, props: { place } }));
+}
+
+interface Props { place: NearbyPlace }
+const { place } = Astro.props;
+const area = areas[place.area];
+const map = nearbyMap(place);
+const related = nearbyPlaces.filter((item) => item.area === place.area && item.slug !== place.slug).slice(0, 4);
+const faq = [
+  place.faq,
+  ["どのくらい時間を取ればいいですか？", `現地の見学は${place.duration}を目安に。移動や待ち時間は別に見込んでください。`],
+  ["どこを目的地に設定すればいいですか？", `「${place.name}」（${place.address}）を地図で開いてください。${place.arrival}`],
+  ["営業日や料金はどこで確認できますか？", `見学前に「現地情報」のリンクを開いてください。通常の案内は「${place.hours}」、料金は「${place.price}」です。`],
+  ["写真を撮るなら、どこから見るといいですか？", place.photo],
+];
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  name: place.name,
+  description: place.intro,
+  url: new URL(nearbyHref(place), Astro.site).href,
+  image: new URL(place.image, Astro.site).href,
+  address: place.address,
+  hasMap: map,
+  sameAs: place.official ?? place.source,
+};
+---
+<BaseLayout title={`${place.name}の見どころ・アクセス`} description={place.intro} image={place.image} schema={schema} breadcrumbLabel={place.name}>
+  <PageHero eyebrow={area.name} title={place.name} description={place.intro} crumbs={[{ label: "周辺観光", href: "/nearby/" }, { label: place.name }]}>
+    <p class="small">{place.hours} · <a href={map}>場所と口コミを地図で見る ↗</a></p>
+  </PageHero>
+  <section class="section section-paper">
+    <div class="container">
+      <h2 class="section-title">{place.name}について</h2>
+      <p>{place.feature}</p>
+      {place.manager && <p><strong>{place.managerLabel ?? "管理・運営"}</strong> {place.manager} <a href={place.managerSource ?? place.official ?? place.source}>案内元 ↗</a></p>}
+      <figure>
+        <img class="place-image" src={place.image} alt={place.alt} width={place.width} height={place.height} />
+        <figcaption class="small muted">{place.alt} · <a href={place.imageSource}>{place.imageSource === "/credits/" ? "写真の出典" : "写真の出典・信州上田観光協会"} ↗</a></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">見学前に知っておきたいこと</h2>
+      <p>{place.tip}</p>
+      <dl class="place-facts">
+        <div><dt>住所・場所</dt><dd>{place.address}</dd></div>
+        <div><dt>見学時間の目安</dt><dd>{place.duration}</dd></div>
+        <div><dt>開館・見学時間</dt><dd>{place.hours}</dd></div>
+        <div><dt>拝観・入館料</dt><dd>{place.price}</dd></div>
+        <div><dt>現地情報</dt><dd><a href={place.official ?? place.source}>開館・利用案内 ↗</a> · <a href={place.source}>観光案内 ↗</a></dd></div>
+      </dl>
+      <h3>上田城・上田駅からのアクセス</h3>
+      <p>{place.access}</p>
+      <h3>現地での回り方</h3>
+      <ol>
+        <li>{place.arrival}</li>
+        <li>{place.feature}</li>
+        <li>{place.photo}</li>
+      </ol>
+      <h3>宿泊の拠点</h3>
+      <p>{area.stay}</p>
+    </div>
+  </section>
+  <section class="section section-paper">
+    <div class="container">
+      <h2 class="section-title">よくある質問</h2>
+      {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">口コミと地図</h2>
+      <p>{place.address}</p>
+      <a class="btn btn-primary" href={map}>Google マップで{place.name}の評価・経路を見る ↗</a>
+      <h3 class="related-title">同じエリアの立ち寄り先</h3>
+      <ul>{related.map((item) => <li><a href={nearbyHref(item)}>{item.name}</a></li>)}</ul>
+      <a href={`/nearby/#${place.area}`}>周辺観光一覧に戻る →</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .place-image { width: min(100%, 960px); height: auto; border-radius: var(--radius); }
+  figure { margin: 1.5rem 0 0; }
+  .place-facts { margin: 1.25rem 0; }
+  .place-facts div { display: grid; grid-template-columns: minmax(8rem, 24%) 1fr; gap: .75rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+  .place-facts dt { font-weight: 700; }
+  .place-facts dd { margin: 0; overflow-wrap: anywhere; }
+  details { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { margin: .75rem 0 0; }
+  .related-title { margin-top: 2rem; }
+  @media (max-width: 480px) {
+    .place-facts div { grid-template-columns: 1fr; gap: .2rem; }
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import CastleVisitFacts from "../../components/CastleVisitFacts.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Photo from "../../components/Photo.astro";
@@ -244,4 +245,5 @@ const place = site.googlePlace;
   </section>
 
   <section class="section section-sm"><div class="container"><CTA title="入口が決まったら、歩く順番へ。" text="30分・60分・120分から、無理のない散策を選びます。" href="/routes/" label="ルートを選ぶ" /></div></section>
+  <CastleVisitFacts summary="北側と南側で入口の標高や周辺への動線が違います。園内に入る前に、最初に訪ねる場所を決めてください。" nearby={[{"href": "/nearby/santomyuze/", "name": "上田市立美術館"}, {"href": "/nearby/yanagimachi/", "name": "北国街道・柳町"}]} showReview={false} />
 </BaseLayout>

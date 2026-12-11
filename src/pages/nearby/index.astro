@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { areas, nearbyPlaces, nearbyHref } from "../../data/nearby";
+
+const groups = Object.entries(areas).map(([area, details]) => ({
+  ...details, area, places: nearbyPlaces.filter((place) => place.area === area),
+}));
+---
+<BaseLayout title="上田城周辺の観光スポット" description="上田城から城下町、別所温泉・塩田平、真田の郷、丸子・鹿教湯へ。上田の寺社、資料館、町並み、自然をエリア別に探せる観光ガイド。">
+  <PageHero eyebrow="上田の旅" title="上田城周辺の観光スポット" description="城を見たあとに、どこへ行く？ 城下町の徒歩散策から別所線沿線、真田の史跡や鹿教湯の温泉街まで、行き先ごとに見どころとアクセスを紹介します。" />
+  <div class="container">
+    <nav class="card-meta" aria-label="エリアを選ぶ">
+      {groups.map((group) => <a class="btn btn-outline" href={`#${group.area}`}>{group.name}</a>)}
+    </nav>
+  </div>
+  {groups.map((group) => (
+    <section class="section" id={group.area}>
+      <div class="container">
+        <h2 class="section-title">{group.name}</h2>
+        <div class="grid-3">
+          {group.places.map((place) => (
+            <article class="card">
+              <div class="card-body">
+                <h3><a href={nearbyHref(place)}>{place.name}</a></h3>
+                <p>{place.intro}</p>
+                <p class="small muted">見学の目安 {place.duration}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

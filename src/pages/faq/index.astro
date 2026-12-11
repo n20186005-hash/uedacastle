@@ -1,4 +1,5 @@
 ---
+import CastleVisitFacts from "../../components/CastleVisitFacts.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import CTA from "../../components/CTA.astro";
@@ -25,4 +26,5 @@ const schema = { "@context":"https://schema.org", "@type":"FAQPage", mainEntity:
   <PageHero eyebrow="FAQ" title="よくある質問" description="出発前に迷いやすいことを、建物・時間・交通・季節・伝承に分けてまとめました。" />
   <section class="section"><div class="narrow"><div class="faq">{faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div><p class="small muted" style="margin-top:1.5rem">営業時間・料金・交通・催事情報は変更されるため、出発前に公式発表をご確認ください。</p></div></section>
   <section class="section section-sm"><div class="container"><CTA title="疑問が解けたら、歩く順番へ。" text="見学時間と食事の希望から、自分向けの散策ルートを作れます。" href="/routes/#planner" label="ルートをつくる" /></div></section>
+  <CastleVisitFacts summary="来園前に、屋外の園路と有料施設で時間・料金の案内が分かれる点を押さえておくと安心です。" />
 </BaseLayout>

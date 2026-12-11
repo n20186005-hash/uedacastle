@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
+import { nearbyHref, nearbyPlaces } from "../data/nearby";
 
-const pages = ["", "history/", "highlights/", "routes/", "access/", "food/", "seasons/", "sakura/", "autumn/", "faq/", "credits/"];
+const pages = ["", "history/", "highlights/", "routes/", "access/", "food/", "seasons/", "sakura/", "autumn/", "faq/", "credits/", "nearby/", ...nearbyPlaces.map(nearbyHref)];
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL("https://ueda-castle-walk.example");

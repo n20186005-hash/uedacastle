@@ -11,6 +11,7 @@ interface Props {
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
   noindex?: boolean;
   appendBrand?: boolean;
+  breadcrumbLabel?: string;
 }
 const {
   title,
@@ -19,6 +20,7 @@ const {
   schema,
   noindex = false,
   appendBrand = true,
+  breadcrumbLabel,
 } = Astro.props;
 const fullTitle = !appendBrand || title === site.name ? title : `${title}｜${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://ueda-castle-walk.example");
@@ -36,7 +38,11 @@ const breadcrumbSchema = (() => {
   ];
   if (Astro.url.pathname !== "/") {
     const navMatch = site.nav.find((n) => Astro.url.pathname.startsWith(n.href));
-    crumbs.push({ name: navMatch ? navMatch.label : title, url: canonical.toString() });
+    if (navMatch && Astro.url.pathname !== navMatch.href) {
+      crumbs.push({ name: navMatch.label, url: new URL(navMatch.href, canonical).href });
+    }
+    const label = Astro.url.pathname === navMatch?.href ? navMatch.label : title;
+    crumbs.push({ name: breadcrumbLabel ?? label, url: canonical.toString() });
   }
   return {
     "@context": "https://schema.org",

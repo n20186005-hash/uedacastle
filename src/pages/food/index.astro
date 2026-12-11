@@ -1,4 +1,5 @@
 ---
+import CastleVisitFacts from "../../components/CastleVisitFacts.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Photo from "../../components/Photo.astro";
@@ -75,4 +76,5 @@ import { foodThemes, eatingExamples } from "../../data/food";
   </section>
 
   <section class="section section-sm"><div class="container"><CTA title="食事を入れた半日ルートをつくる。" text="城内の時間、柳町、信州そばを一つのURLにまとめられます。" href="/routes/#planner" label="ルートを作成" /></div></section>
+  <CastleVisitFacts summary="城の散策から食事へ移るなら、店の営業に合わせて柳町へ向かう時刻を決めておきます。" nearby={[{"href": "/nearby/yanagimachi/", "name": "北国街道・柳町"}]} />
 </BaseLayout>
