@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
+import { nearbyGoogleReviews } from "../../data/nearby-google-reviews";
 import { areas, nearbyPlaces, nearbyHref, nearbyMap, type NearbyPlace } from "../../data/nearby";
 
 export function getStaticPaths() {
@@ -10,7 +11,9 @@ export function getStaticPaths() {
 interface Props { place: NearbyPlace }
 const { place } = Astro.props;
 const area = areas[place.area];
-const map = nearbyMap(place);
+const review = nearbyGoogleReviews[place.slug];
+const map = (place.area === "chikuma" && review?.url) || nearbyMap(place);
+const reviewCount = review?.count.toLocaleString("ja-JP");
 const related = nearbyPlaces.filter((item) => item.area === place.area && item.slug !== place.slug).slice(0, 4);
 const faq = [
   place.faq,
@@ -33,6 +36,7 @@ const schema = {
 ---
 <BaseLayout title={`${place.name}の見どころ・アクセス`} description={place.intro} image={place.image} schema={schema} breadcrumbLabel={place.name}>
   <PageHero eyebrow={area.name} title={place.name} description={place.intro} crumbs={[{ label: "周辺観光", href: "/nearby/" }, { label: place.name }]}>
+    {review && <p class="small"><a href={review.url}>Google マップ {review.score.toFixed(1)}／5（{reviewCount}件） ↗</a></p>}
     <p class="small">{place.hours} · <a href={map}>場所と口コミを地図で見る ↗</a></p>
   </PageHero>
   <section class="section section-paper">
@@ -42,7 +46,7 @@ const schema = {
       {place.manager && <p><strong>{place.managerLabel ?? "管理・運営"}</strong> {place.manager} <a href={place.managerSource ?? place.official ?? place.source}>案内元 ↗</a></p>}
       <figure>
         <img class="place-image" src={place.image} alt={place.alt} width={place.width} height={place.height} />
-        <figcaption class="small muted">{place.alt} · <a href={place.imageSource}>{place.imageSource === "/credits/" ? "写真の出典" : "写真の出典・信州上田観光協会"} ↗</a></figcaption>
+        <figcaption class="small muted">{place.alt} · <a href={place.imageSource}>写真の出典{place.imageSource !== "/credits/" && `・${place.imageCredit ?? "信州上田観光協会"}`} ↗</a></figcaption>
       </figure>
     </div>
   </section>
@@ -78,8 +82,11 @@ const schema = {
   <section class="section">
     <div class="container">
       <h2 class="section-title">口コミと地図</h2>
+      {review && (
+        <p><strong>{review.score.toFixed(1)}／5（{reviewCount}件）</strong> · <a href={review.url}>Google マップの「{review.name}」 ↗</a> · <time datetime={review.date}>{review.date}</time> 取得</p>
+      )}
       <p>{place.address}</p>
-      <a class="btn btn-primary" href={map}>Google マップで{place.name}の評価・経路を見る ↗</a>
+      <a class="btn btn-primary" href={map}>Google マップで{place.name}の場所・経路を見る ↗</a>
       <h3 class="related-title">同じエリアの立ち寄り先</h3>
       <ul>{related.map((item) => <li><a href={nearbyHref(item)}>{item.name}</a></li>)}</ul>
       <a href={`/nearby/#${place.area}`}>周辺観光一覧に戻る →</a>
