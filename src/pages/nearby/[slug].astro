@@ -4,6 +4,7 @@ import PageHero from "../../components/PageHero.astro";
 import { chikumaVisitDetails } from "../../data/chikuma-visit-details";
 import { originalVisitDetails } from "../../data/original-visit-details";
 import { nearbyGoogleReviews } from "../../data/nearby-google-reviews";
+import planningBySlug from "../../data/nearby-planning.json";
 import { areas, nearbyPlaces, nearbyHref, nearbyMap, type NearbyPlace } from "../../data/nearby";
 
 export function getStaticPaths() {
@@ -11,21 +12,20 @@ export function getStaticPaths() {
 }
 
 interface Props { place: NearbyPlace }
-const { place } = Astro.props;
+const { place }: Props = Astro.props;
 const area = areas[place.area];
 const review = nearbyGoogleReviews[place.slug];
 const originalDetail = originalVisitDetails[place.slug];
 const detail = originalDetail ?? chikumaVisitDetails[place.slug];
 const map = nearbyMap(place, detail?.mapName);
 const reviewCount = review?.count.toLocaleString("ja-JP");
-const related = nearbyPlaces.filter((item) => item.area === place.area && item.slug !== place.slug).slice(0, 4);
-const faq = detail ? [place.faq, ...detail.questions] : [
-  place.faq,
-  ["どのくらい時間を取ればいいですか？", `現地の見学は${place.duration}を目安に。移動や待ち時間は別に見込んでください。`],
-  ["どこを目的地に設定すればいいですか？", `「${place.name}」（${place.address}）を地図で開いてください。${place.arrival}`],
-  ["営業日や料金はどこで確認できますか？", `見学前に「現地情報」のリンクを開いてください。通常の案内は「${place.hours}」、料金は「${place.price}」です。`],
-  ["写真を撮るなら、どこから見るといいですか？", place.photo],
-];
+const planning = planningBySlug[place.slug as keyof typeof planningBySlug];
+const related = planning.related.flatMap((slug) => nearbyPlaces.filter((item) => item.slug === slug));
+const otherNearby = nearbyPlaces
+  .filter((item) => item.area === place.area && item.slug !== place.slug)
+  .slice(0, 4)
+  .filter((item) => !planning.related.includes(item.slug));
+const faq = [place.faq, ...(detail?.questions ?? []), ...planning.questions];
 const schema = {
   "@context": "https://schema.org",
   "@type": "TouristAttraction",
@@ -49,75 +49,98 @@ const schema = {
       <p>{detail?.stewardship ?? place.feature}</p>
       {place.manager && <p><strong>{place.managerLabel ?? "管理・運営"}</strong> {place.manager} <a href={place.managerSource ?? place.official ?? place.source}>案内元 ↗</a></p>}
       {detail && <p class="small"><a href={place.source}>歴史・見学の資料 ↗</a></p>}
-      {!detail && <figure>
-        <img class="place-image" src={place.image} alt={place.alt} width={place.width} height={place.height} />
-        <figcaption class="small muted">{place.alt} · <a href={place.imageSource}>写真の出典{place.imageSource !== "/credits/" && `・${place.imageCredit ?? "信州上田観光協会"}`} ↗</a></figcaption>
-      </figure>}
     </div>
   </section>
+
   <section class="section">
     <div class="container">
-      <h2 class="section-title">見学前に知っておきたいこと</h2>
+      <h2 class="section-title">現地での楽しみ方</h2>
+      <p>{detail?.observation ?? place.intro}</p>
+      <h3>見学前に知っておきたいこと</h3>
       <p>{detail?.advice ?? place.tip}</p>
+      <h3>見どころ</h3>
+      <p>{place.feature}</p>
+
+      <h2 class="section-title guide-heading">基本情報</h2>
       <dl class="place-facts">
+        <div><dt>名称</dt><dd>{place.name}</dd></div>
+        <div><dt>種類</dt><dd>{planning.kind}</dd></div>
+        <div><dt>エリア</dt><dd><a href={`/nearby/#${place.area}`}>{area.name}</a></dd></div>
         <div><dt>住所・場所</dt><dd>{place.address}</dd></div>
         <div><dt>見学時間の目安</dt><dd>{place.duration}</dd></div>
-        <div><dt>開館・見学時間</dt><dd>{place.hours}</dd></div>
-        <div><dt>拝観・入館料</dt><dd>{place.price}</dd></div>
-        <div><dt>現地情報</dt><dd><a href={place.official ?? place.source}>開館・利用案内 ↗</a> · <a href={place.source}>観光案内 ↗</a></dd></div>
+        {place.manager && <div><dt>{place.managerLabel ?? "管理・運営"}</dt><dd>{place.manager}</dd></div>}
       </dl>
+      <div class="grid-3 visit-cards">
+        <div class="card"><div class="card-body"><h3>開館・見学時間</h3><p>{place.hours}</p></div></div>
+        <div class="card"><div class="card-body"><h3>料金</h3><p>{place.price}</p></div></div>
+        <div class="card"><div class="card-body"><h3>現地情報</h3><p><a href={place.official ?? place.source}>開館・利用案内 ↗</a> · <a href={place.source}>観光案内 ↗</a></p></div></div>
+      </div>
       <h3>上田城・上田駅からのアクセス</h3>
       <p>{place.access}</p>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="container">
+      <h2 class="section-title">歴史と見どころ</h2>
       {detail && <>
-        <h2 class="section-title">歴史と見どころ</h2>
         <h3>歴史</h3><p>{detail.history}</p>
-        <h3>建物・境内の特徴</h3><p>{detail.architecture}</p>
-        <h3>現地で見るポイント</h3><p>{detail.observation}</p>
-        {originalDetail && <p>{place.feature}</p>}
+        <h3>建物・景観の特徴</h3><p>{detail.architecture}</p>
       </>}
       <h3>現地での回り方</h3>
       <ol>
-        {originalDetail && <li><strong>入口・受付から始める</strong><p>{place.arrival}</p></li>}
-        {detail ? detail.route.map((step) => <li><strong>{step.title}</strong><p>{step.text}</p></li>) : <>
-          <li>{place.arrival}</li>
-          <li>{place.feature}</li>
-          <li>{place.photo}</li>
-        </>}
+        {(originalDetail || !detail) && <li><strong>入口・受付から始める</strong><p>{place.arrival}</p></li>}
+        {detail?.route.map((step) => <li><strong>{step.title}</strong><p>{step.text}</p></li>)}
       </ol>
-      {detail && <>
-        <h3>見学時の注意</h3><p>{place.tip}</p>
-        <h3>撮影ポイント</h3><p>{place.photo}</p><p>{detail.photography}</p>
-        <h3>現地の写真</h3>
-        <figure>
-          <img class="place-image" src={place.image} alt={place.alt} width={place.width} height={place.height} loading="lazy" />
-          <figcaption class="small muted">{place.alt} · <a href={place.imageSource}>写真の出典{place.imageSource !== "/credits/" && `・${place.imageCredit ?? "信州上田観光協会"}`} ↗</a></figcaption>
-        </figure>
-        {detail.gallery?.map((image) => <figure>
-          <img class="place-image" src={image.file} alt={image.alt} loading="lazy" />
-          <figcaption class="small muted">{image.alt} · <a href={image.source}>写真の出典・{image.credit} ↗</a></figcaption>
-        </figure>)}
-      </>}
-      <h3>宿泊の拠点</h3>
+      <h3>見学時の注意</h3><p>{place.tip}</p>
+      <h3>撮影ポイント</h3><p>{place.photo}</p>{detail && <p>{detail.photography}</p>}
+      <h3>現地の写真</h3>
+      <figure>
+        <img class="place-image" src={place.image} alt={place.alt} width={place.width} height={place.height} loading="lazy" />
+        <figcaption class="small muted">{place.alt} · <a href={place.imageSource}>写真の出典{place.imageSource !== "/credits/" && `・${place.imageCredit ?? "信州上田観光協会"}`} ↗</a></figcaption>
+      </figure>
+      {detail?.gallery?.map((image) => <figure>
+        <img class="place-image" src={image.file} alt={image.alt} loading="lazy" />
+        <figcaption class="small muted">{image.alt} · <a href={image.source}>写真の出典・{image.credit} ↗</a></figcaption>
+      </figure>)}
+      <h3 class="guide-heading">宿泊の拠点</h3>
       <p>{area.stay}</p>
     </div>
   </section>
-  <section class="section section-paper">
+
+  <section class="section">
     <div class="container">
       <h2 class="section-title">よくある質問</h2>
       {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
     </div>
   </section>
-  <section class="section">
+
+  <section class="section section-paper">
     <div class="container">
-      <h2 class="section-title">口コミと地図</h2>
+      <h2 class="section-title">訪れた人の評価</h2>
       {review && (
         <p><strong>{review.score.toFixed(1)}／5（{reviewCount}件）</strong> · <a href={review.url}>Google マップの「{review.name}」 ↗</a> · <time datetime={review.date}>{review.date}</time> 取得</p>
       )}
+      <h2 class="section-title guide-heading">交通案内と地図</h2>
       <p>{place.address}</p>
       <a class="btn btn-primary" href={map}>Google マップで{place.name}の場所・経路を見る ↗</a>
-      <h3 class="related-title">同じエリアの立ち寄り先</h3>
-      <ul>{related.map((item) => <li><a href={nearbyHref(item)}>{item.name}</a></li>)}</ul>
-      <a href={`/nearby/#${place.area}`}>周辺観光一覧に戻る →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">あわせて訪ねたい周辺観光</h2>
+      <div class="grid-3">
+        {related.map((item) => <article class="card"><div class="card-body">
+          <h3><a href={nearbyHref(item)}>{item.name}</a></h3>
+          <p>{item.intro}</p>
+        </div></article>)}
+      </div>
+      {otherNearby.length > 0 && <>
+        <h3 class="guide-heading">同じエリアの立ち寄り先</h3>
+        <ul>{otherNearby.map((item) => <li><a href={nearbyHref(item)}>{item.name}</a></li>)}</ul>
+      </>}
+      <p class="guide-heading"><a href={`/nearby/#${place.area}`}>周辺観光一覧に戻る →</a></p>
     </div>
   </section>
 </BaseLayout>
@@ -132,7 +155,8 @@ const schema = {
   details { padding: .75rem 0; border-bottom: 1px solid var(--line); }
   summary { cursor: pointer; font-weight: 700; }
   details p { margin: .75rem 0 0; }
-  .related-title { margin-top: 2rem; }
+  .guide-heading { margin-top: 2rem; }
+  .visit-cards { margin-bottom: 1.75rem; }
   @media (max-width: 480px) {
     .place-facts div { grid-template-columns: 1fr; gap: .2rem; }
   }
