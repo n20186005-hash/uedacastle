@@ -40,5 +40,5 @@ export interface NearbyPlace {
 
 export const nearbyPlaces: NearbyPlace[] = [...records, ...chikumaRecords] as NearbyPlace[];
 export const nearbyHref = (place: NearbyPlace) => `/nearby/${place.slug}/`;
-export const nearbyMap = (place: NearbyPlace) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name} ${place.address}`)}`;
+export const nearbyMap = (place: NearbyPlace, name = place.name) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${place.address}`)}`;
