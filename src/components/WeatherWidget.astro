@@ -271,8 +271,8 @@ try {
   // Wind speed (km/h) -> Beaufort scale, matching the spec's 5-6级 / ≥7级 thresholds.
   function windToBeaufort(kmh: number): number {
     const limits = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118];
-    for (let i = 0; i < limits.length; i++) if (kmh < limits[i]) return i;
-    return 12;
+    const level = limits.findIndex((limit) => kmh < limit);
+    return level === -1 ? limits.length : level;
   }
 
   const dayNames = ["日", "月", "火", "水", "木", "金", "土"];
@@ -468,15 +468,17 @@ try {
 
     const days = daily.time
       .map((iso, i) => {
-        const c = describe(daily.weather_code[i]);
-        const max = Math.round(daily.temperature_2m_max[i]);
-        const min = Math.round(daily.temperature_2m_min[i]);
+        const code = daily.weather_code[i];
+        const max = daily.temperature_2m_max[i];
+        const min = daily.temperature_2m_min[i];
+        if (typeof code !== "number" || typeof max !== "number" || typeof min !== "number") return "";
+        const c = describe(code);
         const p = daily.precipitation_probability_max[i] ?? 0;
         return `
           <div class="wx-day">
             <div class="d-name">${dayLabel(iso, i)}</div>
             <div class="d-icon">${c.icon}</div>
-            <div class="d-temp">${max}° / ${min}°</div>
+            <div class="d-temp">${Math.round(max)}° / ${Math.round(min)}°</div>
             <div class="d-pop">雨 ${p}%</div>
           </div>`;
       })
