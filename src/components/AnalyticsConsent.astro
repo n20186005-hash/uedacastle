@@ -1,0 +1,188 @@
+---
+interface Props {
+  measurementId: string;
+}
+
+const { measurementId } = Astro.props;
+---
+<details id="analytics-settings" data-analytics-settings data-measurement-id={measurementId}>
+  <summary>アクセス解析の設定</summary>
+  <p>サイトの利用状況を把握するためのGoogle アナリティクスを許可できます。設定はいつでも変更できます。</p>
+  <p role="status" data-analytics-status>アクセス解析は無効です。</p>
+  <div class="analytics-actions">
+    <button type="button" data-analytics-allow disabled>アクセス解析を許可する</button>
+    <button type="button" data-analytics-deny disabled>アクセス解析を無効にする</button>
+  </div>
+</details>
+
+<style>
+  details {
+    color: var(--ink);
+  }
+
+  summary {
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  p {
+    margin: .45rem 0;
+  }
+
+  .analytics-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 1rem;
+  }
+
+  button {
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    min-height: 44px;
+    padding: .25rem .65rem;
+    cursor: pointer;
+  }
+
+  :is(summary, button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  type AnalyticsWindow = Window & {
+    dataLayer?: IArguments[];
+    gtag?: (...args: unknown[]) => void;
+  };
+
+  const settings = document.querySelector<HTMLDetailsElement>("[data-analytics-settings]")!;
+  const status = settings.querySelector<HTMLElement>("[data-analytics-status]")!;
+  const allow = settings.querySelector<HTMLButtonElement>("[data-analytics-allow]")!;
+  const deny = settings.querySelector<HTMLButtonElement>("[data-analytics-deny]")!;
+  const measurementId = settings.dataset.measurementId!;
+  const storageKey = "uedacastle-analytics-consent";
+  const disableFlag = `ga-disable-${measurementId}`;
+  let frame: HTMLIFrameElement | undefined;
+  let stoppedHere = false;
+
+  function hasConsent() {
+    try {
+      return !stoppedHere && localStorage.getItem(storageKey) === "granted";
+    } catch {
+      return false;
+    }
+  }
+
+  function stopAnalytics() {
+    if (frame?.contentWindow) Reflect.set(frame.contentWindow, disableFlag, true);
+    frame?.remove();
+    frame = undefined;
+    status.textContent = "アクセス解析は無効です。";
+  }
+
+  function startAnalytics() {
+    // Detach the tag's browsing context on revocation, including its queued events.
+    const container = document.createElement("iframe");
+    container.hidden = true;
+    container.title = "Google アナリティクス";
+    container.dataset.analyticsFrame = "";
+    container.src = "/analytics-frame/";
+    container.addEventListener("load", () => loadTag(container), { once: true });
+    frame = container;
+    document.body.append(container);
+  }
+
+  function loadTag(container: HTMLIFrameElement) {
+    if (frame !== container || !hasConsent()) return;
+    const tagWindow = container.contentWindow as AnalyticsWindow;
+    const tagDocument = container.contentDocument!;
+    const queue: IArguments[] = tagWindow.dataLayer = [];
+    const gtag = tagWindow.gtag = function (..._args: unknown[]) {
+      queue.push(arguments);
+    };
+    gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+
+    const script = tagDocument.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+    script.addEventListener("load", () => {
+      if (frame !== container) return;
+      if (!hasConsent()) {
+        stopAnalytics();
+        return;
+      }
+      gtag("consent", "update", { analytics_storage: "granted" });
+      gtag("js", new Date());
+      gtag("config", measurementId, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        page_location: location.href,
+        page_title: document.title,
+        page_referrer: document.referrer,
+      });
+    }, { once: true });
+    script.addEventListener("error", () => {
+      if (frame === container) {
+        stopAnalytics();
+        status.textContent = "アクセス解析を読み込めませんでした。";
+      }
+    }, { once: true });
+    tagDocument.head.append(script);
+  }
+
+  function syncConsent() {
+    if (!hasConsent()) {
+      stopAnalytics();
+      return;
+    }
+    status.textContent = "アクセス解析は有効です。";
+    if (!frame) startAnalytics();
+  }
+
+  function stopIfRevoked() {
+    if (frame && !hasConsent()) stopAnalytics();
+  }
+
+  allow.addEventListener("click", () => {
+    try {
+      localStorage.setItem(storageKey, "granted");
+    } catch {
+      status.textContent = "ブラウザーに設定を保存できませんでした。";
+      return;
+    }
+    stoppedHere = false;
+    syncConsent();
+  });
+  window.addEventListener("click", (event) => {
+    if (!event.composedPath().includes(deny)) return;
+    stoppedHere = true;
+    stopAnalytics();
+    try {
+      localStorage.removeItem(storageKey);
+    } catch {
+      status.textContent = "アクセス解析を停止しました。ブラウザーの設定から当サイトのデータを削除してください。";
+      return;
+    }
+    stoppedHere = false;
+  }, { capture: true });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey || event.key === null) syncConsent();
+  });
+  window.addEventListener("pageshow", syncConsent);
+  window.addEventListener("pagehide", stopAnalytics, { capture: true });
+  window.addEventListener("scroll", stopIfRevoked, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", stopIfRevoked, { capture: true });
+  if (location.hash === "#analytics-settings") settings.open = true;
+  allow.disabled = false;
+  deny.disabled = false;
+  syncConsent();
+</script>

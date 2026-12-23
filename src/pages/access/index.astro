@@ -9,6 +9,7 @@ import WeatherWidget from "../../components/WeatherWidget.astro";
 import { site } from "../../data/site";
 
 const place = site.googlePlace;
+const tokyoUedaBookingUrl = "https://jp.trip.com/trains/japan/route/tokyo-to-ueda-nagano/?Allianceid=7974128&SID=300882170&trip_sub1=uedacastle&trip_sub3=D22536229";
 ---
 <BaseLayout title="上田城へのアクセス・駐車場｜上田駅徒歩12分・料金・行き方" appendBrand={false} description="上田城跡公園へのアクセスを詳しく案内。上田駅お城口から徒歩約12分、北・南駐車場の料金と特徴、車での行き方、混雑時の注意点をまとめました。">
   <PageHero eyebrow="Access" title="上田城へのアクセスと駐車場" description="上田駅から徒歩約12分。車なら、駐車場の近さより『どこへ出るか』『高低差があるか』で選びます。" />
@@ -17,7 +18,7 @@ const place = site.googlePlace;
     <div class="container">
       <span class="eyebrow">Before you leave</span>
       <h2 class="section-title">訪問前に天気をチェック</h2>
-      <p>当日の気温や「傘が必要か」を確認してから出かけられます。荒天時は公式の気象情報もあわせてご覧ください。</p>
+      <p>出発前に、上田市が含まれる長野県中部の天気を気象庁でご確認ください。</p>
       <div style="margin-top:1.6rem"><WeatherWidget /></div>
     </div>
   </section>
@@ -61,6 +62,16 @@ const place = site.googlePlace;
         <article class="access-card"><h3>東京 → 上田</h3><div class="big">北陸新幹線 約90分</div><p>日帰り可能。帰りの指定席と、上田駅での食事時間まで先に確保すると安心です。</p></article>
         <article class="access-card"><h3>軽井沢 → 上田</h3><div class="big">新幹線／しなの鉄道</div><p>速さなら新幹線、途中の東信州をゆっくり移動するならしなの鉄道。</p></article>
         <article class="access-card"><h3>長野 → 上田</h3><div class="big">新幹線／しなの鉄道</div><p>長野市と組み合わせる場合も、上田駅から城まで徒歩で完結します。</p></article>
+      </div>
+      <div class="access-card train-booking">
+        <p id="train-booking-disclosure"><strong>広告</strong> このリンクから新幹線のきっぷを予約すると、当サイトがTrip.comから紹介料を受け取る場合があります。</p>
+        <a
+          class="btn btn-primary train-booking-link"
+          href={tokyoUedaBookingUrl}
+          rel="sponsored noreferrer"
+          aria-describedby="train-booking-disclosure"
+        >東京→上田の新幹線を予約</a>
+        <p>きっぷの予約先はTrip.comです。上田城跡公園は入園無料で、予約なしで自由に散策できます。<a href="/privacy/">プライバシーについて</a></p>
       </div>
     </div>
   </section>
@@ -247,3 +258,37 @@ const place = site.googlePlace;
   <section class="section section-sm"><div class="container"><CTA title="入口が決まったら、歩く順番へ。" text="30分・60分・120分から、無理のない散策を選びます。" href="/routes/" label="ルートを選ぶ" /></div></section>
   <CastleVisitFacts summary="北側と南側で入口の標高や周辺への動線が違います。園内に入る前に、最初に訪ねる場所を決めてください。" nearby={[{"href": "/nearby/santomyuze/", "name": "上田市立美術館"}, {"href": "/nearby/yanagimachi/", "name": "北国街道・柳町"}]} showReview={false} />
 </BaseLayout>
+
+<style>
+  .train-booking {
+    margin-top: 1.2rem;
+  }
+
+  .train-booking p {
+    margin: 0;
+  }
+
+  .train-booking-link {
+    min-height: 64px;
+    min-width: 280px;
+    max-width: 100%;
+    margin: .75rem 0;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .train-booking-link:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 680px) {
+    .train-booking-link {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

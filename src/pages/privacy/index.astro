@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+---
+<BaseLayout title="プライバシーについて" description="上田城を歩くのアクセス解析、ブラウザーへの保存、地図、広告リンクについて。">
+  <PageHero eyebrow="Privacy" title="プライバシーについて" description="上田城を歩くで利用する外部サービスと、ブラウザーに保存される情報をご案内します。" />
+  <section class="section">
+    <div class="narrow prose">
+      <h2>アクセス解析と地図</h2>
+      <p>当サイトは、許可をいただいた場合に限り、利用状況を把握するためにGoogle アナリティクスを読み込みます。GoogleはCookieなどを使って閲覧状況を計測します。ページ下部の「アクセス解析の設定」から許可したり、許可を取り消したりできます。</p>
+      <p>一部のページにはGoogle マップを埋め込んでいます。地図を読み込む際は、アクセス解析の設定にかかわらず、閲覧に関する情報がGoogleに送信されることがあります。詳しくは<a href="https://policies.google.com/privacy?hl=ja" rel="noreferrer">Googleのプライバシーポリシー</a>をご覧ください。</p>
+      <h2>ブラウザーへの保存</h2>
+      <p>散策リストの選択内容とアクセス解析の許可は、再訪時にも使えるようブラウザーのローカルストレージに保存されます。ブラウザーの設定から当サイトのデータを削除できます。</p>
+      <h2>Trip.comの広告リンク</h2>
+      <p>アクセスページの新幹線予約リンクには、紹介元を識別するためのパラメーターが含まれます。リンクを開くとTrip.comに移動します。このリンクを経由した予約により、当サイトが紹介料を受け取る場合があります。予約時に入力する氏名や支払い情報などはTrip.comが取り扱います。詳しくは<a href="https://jp.trip.com/contents/service-guideline/privacy-policy.html" rel="noreferrer">Trip.comのプライバシーポリシー</a>をご覧ください。</p>
+    </div>
+  </section>
+</BaseLayout>
