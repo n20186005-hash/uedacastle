@@ -1,4 +1,5 @@
 ---
+import UedaMap from "../../components/UedaMap.astro";
 import CastleVisitFacts from "../../components/CastleVisitFacts.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
@@ -8,8 +9,8 @@ import Photo from "../../components/Photo.astro";
 import CTA from "../../components/CTA.astro";
 import { routes } from "../../data/routes";
 ---
-<BaseLayout title="上田城の散策ルート" description="30分・60分・120分の上田城散策ルート、柳町までの半日コース、段差を減らしたルート、写真撮影ルートを紹介。">
-  <PageHero eyebrow="Routes" title="散策ルート" description="時間だけでなく、博物館、段差、写真、食事まで含めて選ぶ。上田城を『門前で終わらせない』ための歩き方です。" />
+<BaseLayout title="上田観光マップと上田城の散策ルート" description="城下町・菅平・千曲川・親子旅・塩田平の5コースを移動時間と地図で比較。30分・60分・120分の上田城散策ルート、柳町までの半日コース、段差を減らしたルート、写真撮影ルートを紹介。">
+  <PageHero eyebrow="Routes" title="上田城の散策ルートと上田観光マップ" description="時間だけでなく、博物館、段差、写真、食事まで含めて選ぶ。上田城を『門前で終わらせない』ための歩き方です。"><a href="#ueda-map">駅から選ぶ5コースの地図へ ↓</a></PageHero>
   <section class="section">
     <div class="container">
       <div class="route-cards">
@@ -60,5 +61,6 @@ import { routes } from "../../data/routes";
       <p>上田駅を起点にするなら常田へ。<a href="/nearby/ueda-sanshu-office/">上田蚕種協業組合事務棟</a>、<a href="/nearby/tokidakan-silk-mill/">常田館製糸場</a>、<a href="/nearby/shinshu-textile-auditorium/">信州大学繊維学部講堂</a>で、蚕種、製糸、技術教育の違いを建物からたどれます。</p>
     </div>
   </section>
+  <UedaMap />
   <CastleVisitFacts summary="城での散策時間を決めたら、そのあとに向かう場所の開館時間と移動時間を別に見込んでください。" nearby={[{"href": "/nearby/yanagimachi/", "name": "北国街道・柳町"}, {"href": "/nearby/ueda-city-museum/", "name": "上田市立博物館"}]} />
 </BaseLayout>

@@ -1,0 +1,109 @@
+---
+const park = "https://www.city.ueda.nagano.jp/soshiki/kotu/3552.html";
+const nature = "/nearby/sugadaira-nature-center/";
+const tours = [
+  {
+    name:"歴史｜城から商家の通りへ", area:"城下町", color:"#963e28", x:189, y:159,
+    time:"徒歩で半日・約4時間", tip:"真田氏の資料を見てから、商家と小説の舞台へ。水曜は両館の開館日を照らし合わせ、櫓にも入るなら博物館で共通券を相談しましょう。",
+    stops:[
+      ["上田市立博物館","/nearby/ueda-city-museum/","上田駅お城口から徒歩20〜25分。朝の45〜60分を城の古図に。観覧は有料で、入館は16時30分まで。"],
+      ["北国街道・柳町","/nearby/yanagimachi/","城から東へ徒歩10〜15分。昼前に格子戸の並ぶ通りを30〜45分。散策は無料。昼食には別に45分を。"],
+      ["池波正太郎真田太平記館","/nearby/sanada-taiheiki-museum/","柳町から中央三丁目へ徒歩10〜15分。午後に30〜45分、有料の展示で城の攻防を物語から読み直します。駅へは徒歩約20分。"]
+    ],
+    links:[["博物館の開館暦","https://museum.umic.jp/hakubutsukan/information/"],["柳町への道","https://ueda-kanko.or.jp/spot/hokkokukaidoyanagimachi/"],["太平記館の案内","https://ueda-kanko.or.jp/spot/sanadataiheikikan/"]]
+  },
+  {
+    name:"自然｜滝から高原の湿原へ", area:"菅平高原", color:"#226340", x:251, y:60,
+    time:"車で5〜6時間・夏向き", tip:"植物を観察したい人は、自然館が開く夏の午前中に。貸切車なら湿原を歩く間の待機と上田駅への帰りも予約します。霧や大雨の日は城下町の屋内展示へ。",
+    stops:[
+      ["唐沢の滝","/nearby/karasawa-falls/","上田駅から国道144号・406号方面へ車で45〜60分を確保。朝の15〜25分、見学券の要らない滝の前で飛沫の届く範囲を観察。濡れた岩には上がりません。"],
+      ["菅平高原自然館",nature,"さらに高原へ車で10〜20分。昼前に45〜60分、入館料を払って花や昆虫の標本を見ます。開館期間と休館日を先に確認。"],
+      ["菅平湿原",nature,"館の周辺から徒歩5〜10分で遊歩道へ。昼食後に45〜60分、自由散策できる区間を往復。約3kmの全区間を歩く必要はありません。帰りの車に約1時間を。"]
+    ],
+    links:[["滝のアクセス","https://ueda-kanko.or.jp/spot/karasawanotaki/"],["自然館と湿原の案内","https://ueda-kanko.or.jp/spot/sugadairakogenshizenkan/"]]
+  },
+  {
+    name:"水景｜千曲川から岩鼻を見上げる", area:"半過公園", color:"#195b88", x:49, y:125,
+    time:"車と徒歩で約2〜3時間", tip:"内陸の上田で水辺を撮るなら、崖の上まで移動せず、半過公園の南から北へ。園内の散策に予約や入場券は不要です。増水時は河川敷に入らず予定を変更してください。",
+    stops:[
+      ["上田 道と川の駅", "https://www.city.ueda.nagano.jp/soshiki/kotu/3284.html","上田駅から車で20〜30分を見込み、午前に20〜30分。売店で飲み物を調達し、案内板で川側への道を確認。買い物は別料金です。"],
+      ["半過公園・芝生広場","/nearby/iwabana/","道の駅から徒歩約5分。昼前の20〜30分、広場から岩鼻を見上げて崖の輪郭を一枚に。離着陸場には立ち入りません。"],
+      ["川の駅・水辺プラザ",park,"園路を北へ徒歩10〜15分。昼頃に20〜30分、川の流れと断崖を一緒に眺めます。駐車場へ徒歩約15分、駅へ車で約30分を確保。"]
+    ],
+    links:[["市の園内案内",park],["岩鼻の眺望","https://ueda-kanko.or.jp/spot/iwabana/"]]
+  },
+  {
+    name:"親子｜遊具と石垣、午後の絵探し", area:"城と美術館", color:"#844775", x:123, y:211,
+    time:"徒歩で4〜5時間・昼休憩込み", tip:"外で体を動かしてから絵を一つ選ぶ日。火曜は原則休館です。体験を希望する日は美術館の募集対象と申込方法を確認し、予約が取れなくても楽しめる展示を一つ選びます。",
+    stops:[
+      ["上田城跡公園・児童遊園地","https://www.city.ueda.nagano.jp/site/park/5587.html","駅から公園北側へ徒歩25〜35分。朝の30〜45分、無料の遊具で遊びます。雨の日はここを省いて美術館へ。"],
+      ["東虎口櫓門","/highlights/","園内を本丸へ徒歩10〜15分。午前の20〜30分、門の外から大きな真田石を探します。外観は無料。堀の縁からは離れて。"],
+      ["上田市立美術館","/nearby/santomyuze/","天神三丁目へ徒歩20〜30分。昼食後に60〜90分、好きな色を探して親子で見せ合います。料金は展覧会別。駅へ徒歩約15分。"]
+    ],
+    links:[["展示室と休館日","https://www.santomyuze.com/museum/about/"]]
+  },
+  {
+    name:"里歩き｜塩田平の山裾を西へ", area:"塩田平", color:"#825512", x:91, y:319,
+    time:"タクシーと徒歩で約4〜5時間", tip:"田園と古建築を静かに味わう人へ。前山寺で降り、中禅寺に迎車を頼むと同じ坂を戻らずに済みます。小銭と歩きやすい靴を用意し、畑の中を近道にしないでください。",
+    stops:[
+      ["前山寺","/nearby/zensanji/","上田駅からタクシー約30分。午前に30〜45分、拝観料を納めて三重塔の上層に注目。階段があるので足元に余裕を。"],
+      ["龍光院","/nearby/ryukoin/","西へ徒歩25〜35分をみて、昼前に黒門とケヤキを外から15〜25分。門前の見学に予約は不要。法要中は静かに通ります。"],
+      ["中禅寺","/nearby/chuzenji/","さらに西へ徒歩20〜35分。午後早めに25〜35分、有料の薬師堂拝観へ。茅葺きの軒の深さを三重塔と比べます。駅まで車で30〜40分を確保。"]
+    ],
+    links:[["山麓の散策順（上田市 PDF）","https://www.city.ueda.nagano.jp/uploaded/attachment/26520.pdf"],["龍光院","https://ueda-kanko.or.jp/spot/ryukoin/"],["中禅寺","https://ueda-kanko.or.jp/spot/chuzenji/"]]
+  }
+];
+---
+<section class="section" id="ueda-map">
+  <div class="container guide">
+    <h2 class="section-title">上田観光マップ｜駅から選ぶ5コース</h2>
+    <p>城を見たあと、歩いて柳町へ行くか、車で高原まで足を延ばすか。まず上田駅からの方向を見て、半日なら一つの地域に絞りましょう。番号を選ぶと立ち寄る順番と帰りの目安が読めます。</p>
+    <div class="overview">
+      <svg viewBox="0 0 320 354" role="img" aria-label="上田駅の北に城下町、北東に菅平、北西に半過公園、西に美術館、南西に塩田平。各方面への模式図">
+        <path d="M12 50l18-29 12 18 13-9 18 20M215 319l26-39 13 20 11-8 30 27" fill="#d5dfcd"/>
+        <path d="M48 0Q86 69 79 147Q63 251 169 282T320 284" stroke="#aed7e0" stroke-width="14" fill="none"/>
+        <text x="214" y="333">千曲川</text><text x="17" y="74">↑ 北</text>
+        {tours.map((t,i)=><g>
+          <line x1="188" y1="203" x2={t.x} y2={t.y} stroke={t.color} stroke-width="3" stroke-dasharray="5 4"/>
+          <circle cx={t.x} cy={t.y} r="13" fill={t.color}/>
+          <text x={t.x} y={t.y+5} fill="white" text-anchor="middle">{i+1}</text>
+          <text x={i===3?103:i===4?54:t.x} y={t.y+(i===3?32:-19)} text-anchor="middle">{t.area}</text>
+        </g>)}
+        <circle cx="188" cy="203" r="6"/><text x="200" y="211">上田駅</text>
+      </svg>
+      <nav aria-label="5コースの目次">
+        {tours.map((t,i)=><a href={'#tour-'+(i+1)} style={{color:t.color}}>{i+1}　{t.name}<small>{t.time}</small></a>)}
+      </nav>
+    </div>
+    <p>図は方角の目安です。破線は道路や縮尺を表しません。所要時間は休憩や駐車を見込んだ計画用の幅です。2026年の案内を参考に、出発前に各施設の最新情報を確認してください。</p>
+    {tours.map((t,i)=><article id={'tour-'+(i+1)} style={{borderColor:t.color}}>
+      <h3>{i+1}　{t.name}</h3><strong>{t.time}</strong><p>{t.tip}</p>
+      <ol>{t.stops.map(([name,url,body])=><li><a href={url}>{name}</a>　{body}</li>)}</ol>
+      <p>公式案内　{t.links.map(([name,url])=><a href={url}>{name}　</a>)}</p>
+    </article>)}
+    <h3>上田駅を出る前に</h3>
+    <p>桜の週末は駐車待ちを避けて朝から徒歩で。<a href="/access/">東京からの新幹線と駅からの行き方</a>で帰りの便を決め、切符と地図を端末に保存します。寺の拝観には現金を、カードを使う店では支払い前に対応を確認しましょう。</p>
+    <p>海外からなら入国条件を確認し、旅券は携帯、保険と旅程の控えは別に保管。通信プランとAタイプのプラグも確認を。境内の撮影は掲示に従い、<a href="https://www.japan.travel/en/plan/emergencies/">救急・消防は119、警察は110</a>です。</p>
+    <h3>コース選びのよくある質問</h3>
+    <dl>
+      <dt>駅に戻るまで2時間なら？</dt><dd>城の30分コースを中心に。駅との往復に約50分を取り、柳町での食事や入館は次回に回します。</dd>
+      <dt>車なしで一日過ごせる？</dt><dd>午前は歴史コースを歩き、午後は駅へ戻る途中で美術館へ。展示替えの日は柳町での昼食を長めに取れます。</dd>
+      <dt>秋も菅平の自然館に入れる？</dt><dd>紅葉と開館期間は重ならないことがあります。開館日が合わなければ塩田平の寺巡りに切り替えましょう。</dd>
+      <dt>子どもと岩鼻の崖に登る必要は？</dt><dd>半過公園から断崖が見えます。芝生広場だけで折り返せば水際まで歩かずに済みます。</dd>
+    </dl>
+  </div>
+</section>
+<style>
+.guide{max-width:54rem;line-height:1.9;overflow-wrap:anywhere}
+.overview{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1rem;margin:1.5rem 0}
+svg{width:100%;background:#f8f3e6;border-radius:1rem;font:bold 16px sans-serif}
+nav a,small{display:block}
+nav a{padding:.6rem 0;border-bottom:1px solid #d4ccbb}
+a{text-decoration:underline;text-underline-offset:.2em;font-weight:700}
+article{border-top:3px solid;margin:2rem 0;padding-top:1rem;scroll-margin-top:7rem}
+h3{font-size:1.3rem;margin:1rem 0}
+ol{list-style:decimal;padding-inline-start:1.6rem}
+li,p,dd{margin:.8rem 0}
+dt{font-weight:bold}
+@media(max-width:700px){.overview{grid-template-columns:1fr}}
+</style>
